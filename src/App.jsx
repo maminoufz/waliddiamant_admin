@@ -42,7 +42,7 @@ const BADGES = ["", "Nouveau", "Bestseller", "Exclusif", "Coup de Cœur", "Promo
 const emptyForm = {
   name: "", subtitle: "", price: "", badge: "", category: "colliers",
   description: "", details: ["", "", "", "", ""], rating: "", reviews: "",
-  imageFile: null, imagePreview: null,
+  imageFile: null, imagePreview: null, quantity: "",
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -207,6 +207,7 @@ export default function WalidAdmin() {
     if (!form.subtitle.trim()) e.subtitle = "Sous-titre requis";
     if (!form.price.trim()) e.price = "Prix requis";
     if (!form.category) e.category = "Catégorie requise";
+    if (!form.quantity.toString().trim()) e.quantity = "Quantité requise";
     if (!form.description.trim()) e.description = "Description requise";
     if (!form.imageFile) e.image = "Image requise";
     if (form.rating && (isNaN(parseFloat(form.rating)) || parseFloat(form.rating) < 0 || parseFloat(form.rating) > 5)) e.rating = "Note entre 0 et 5";
@@ -233,6 +234,7 @@ export default function WalidAdmin() {
         price: form.price.trim(),
         badge: form.badge || null,
         category: form.category,
+        quantity: parseInt(form.quantity, 10) || 0,
         description: form.description.trim(),
         details,
         rating: parseFloat(form.rating) || 4.5,
@@ -304,6 +306,14 @@ export default function WalidAdmin() {
               {t === "add" ? "✦ Ajouter" : t === "list" ? "◈ Catalogue" : "📦 Commandes"}
             </button>
           ))}
+          <a href="https://walid-diamant.vercel.app/" target="_blank" rel="noreferrer" style={{
+            background: "none", border: `1px solid ${S.dim}`,
+            color: S.text, borderRadius: "2px", padding: "8px 18px", fontSize: "12px", 
+            letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none",
+            display: "inline-flex", alignItems: "center", gap: "6px"
+          }}>
+            <span>🌍</span> Visiter Boutique
+          </a>
         </div>
         
         {/* Mobile Hamburger */}
@@ -337,6 +347,15 @@ export default function WalidAdmin() {
               {t === "add" ? "✦ Ajouter Produit" : t === "list" ? "◈ Catalogue" : "📦 Commandes"}
             </button>
           ))}
+          <div style={{ height: "1px", background: S.border, margin: "8px 0" }}></div>
+          <a href="https://walid-diamant.vercel.app/" target="_blank" rel="noreferrer" style={{
+            background: "none", border: `1px solid ${S.dim}`,
+            color: S.text, borderRadius: "4px", padding: "14px 18px", fontSize: "14px", 
+            letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none",
+            display: "flex", alignItems: "center", gap: "10px"
+          }}>
+            <span style={{ fontSize: "18px" }}>🌍</span> Visiter Boutique
+          </a>
         </div>
       </div>
 
@@ -394,8 +413,8 @@ export default function WalidAdmin() {
                 {errors.subtitle && <p style={{ color: S.danger, fontSize: "12px", margin: "4px 0 0" }}>{errors.subtitle}</p>}
               </div>
 
-              {/* Row: Price + Badge */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+              {/* Row: Price + Badge + Quantity */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "16px" }}>
                 <div>
                   <Label required>Prix</Label>
                   <Input value={form.price} onChange={e => setField("price", e.target.value)} placeholder="Ex: 28 500 DA" error={errors.price} />
@@ -406,6 +425,11 @@ export default function WalidAdmin() {
                   <Select value={form.badge} onChange={e => setField("badge", e.target.value)}>
                     {BADGES.map(b => <option key={b} value={b} style={{ background: "#111" }}>{b || "— Aucun —"}</option>)}
                   </Select>
+                </div>
+                <div>
+                  <Label required>Quantité</Label>
+                  <Input value={form.quantity} onChange={e => setField("quantity", e.target.value)} placeholder="Ex: 10" type="number" error={errors.quantity} />
+                  {errors.quantity && <p style={{ color: S.danger, fontSize: "12px", margin: "4px 0 0" }}>{errors.quantity}</p>}
                 </div>
               </div>
 
